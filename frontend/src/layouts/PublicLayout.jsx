@@ -1,23 +1,27 @@
 import { Outlet } from "react-router-dom";
+import Header from "../components/header/Header";
 
 export default function PublicLayout() {
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Header */}
-      <header className="bg-white shadow px-6 py-4">
-        <h1 className="text-xl font-semibold text-blue-600">
-          Metro Reach
-        </h1>
-      </header>
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <Header />
 
-      {/* Main Content */}
-      <main className="flex-1 container mx-auto px-4 py-6">
+      <main>
         <Outlet />
       </main>
 
-      {/* Footer */}
-      <footer className="bg-gray-100 text-center py-3 text-sm text-gray-500">
-        © {new Date().getFullYear()} Metro Reach
+      <footer className="mt-12 text-sm text-gray-600 max-w-7xl mx-auto px-6 py-6">
+        <div className="flex flex-col md:flex-row justify-between gap-4">
+          <div>© AAL — All rights reserved</div>
+          <div className="flex gap-4">
+            <a href="#" className="hover:underline">
+              Privacy
+            </a>
+            <a href="#" className="hover:underline">
+              Terms
+            </a>
+          </div>
+        </div>
       </footer>
     </div>
   );
